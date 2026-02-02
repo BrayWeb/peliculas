@@ -1,0 +1,28 @@
+{
+  "tareas": [
+    {
+      "id": 1,
+      "titulo": "Aprender JavaScript",
+      "descripcion": "Completar el tutorial de CRUD con JSON Server",
+      "prioridad": "alta",
+      "completada": false,
+      "fecha": "2026-02-05"
+    },
+    {
+      "id": 2,
+      "titulo": "Hacer ejercicio",
+      "descripcion": "Ir al gimnasio por 1 hora",
+      "prioridad": "media",
+      "completada": false,
+      "fecha": "2026-02-03"
+    },
+    {
+      "id": 3,
+      "titulo": "Leer documentación",
+      "descripcion": "Estudiar Bootstrap y Fetch API",
+      "prioridad": "baja",
+      "completada": true,
+      "fecha": "2026-02-01"
+    }
+  ]
+}

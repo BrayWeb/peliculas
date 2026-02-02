@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas - CRUD</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .container {
+            max-width: 1000px;
+        }
+        .card {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: none;
+            border-radius: 15px;
+        }
+        .task-card {
+            transition: all 0.3s;
+            border-left: 4px solid #667eea;
+        }
+        .task-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .task-card.completada {
+            opacity: 0.7;
+            background-color: #f8f9fa;
+        }
+        .task-card.completada .card-title {
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+        .prioridad-alta {
+            border-left-color: #dc3545 !important;
+        }
+        .prioridad-media {
+            border-left-color: #ffc107 !important;
+        }
+        .prioridad-baja {
+            border-left-color: #28a745 !important;
+        }
+        .badge-prioridad-alta {
+            background-color: #dc3545;
+        }
+        .badge-prioridad-media {
+            background-color: #ffc107;
+            color: #000;
+        }
+        .badge-prioridad-baja {
+            background-color: #28a745;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+        }
+        .header-title {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .stats-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .filter-btn {
+            border-radius: 20px;
+            padding: 8px 20px;
+            margin: 0 5px;
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <h1 class="header-title display-4 fw-bold">
+                ✅ Lista de Tareas
+            </h1>
+            <p class="header-title">Organiza tu día con este CRUD completo</p>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats-card">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <div class="mb-2">
+                        <i class="bi bi-list-task display-6 text-primary"></i>
+                    </div>
+                    <h4 id="totalTareas" class="mb-0">0</h4>
+                    <small class="text-muted">Total</small>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-2">
+                        <i class="bi bi-hourglass-split display-6 text-warning"></i>
+                    </div>
+                    <h4 id="tareasPendientes" class="mb-0">0</h4>
+                    <small class="text-muted">Pendientes</small>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-2">
+                        <i class="bi bi-check-circle display-6 text-success"></i>
+                    </div>
+                    <h4 id="tareasCompletadas" class="mb-0">0</h4>
+                    <small class="text-muted">Completadas</small>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-2">
+                        <i class="bi bi-bar-chart display-6 text-info"></i>
+                    </div>
+                    <h4 id="porcentajeCompletado" class="mb-0">0%</h4>
+                    <small class="text-muted">Progreso</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario para Crear/Editar Tarea -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-plus-circle"></i> 
+                    <span id="formTitle">Agregar Nueva Tarea</span>
+                </h5>
+            </div>
+            <div class="card-body">
+                <form id="taskForm">
+                    <input type="hidden" id="taskId">
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="titulo" class="form-label">Título de la Tarea*</label>
+                            <input type="text" class="form-control" id="titulo" placeholder="Ej: Estudiar JavaScript" required>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <label for="prioridad" class="form-label">Prioridad*</label>
+                            <select class="form-select" id="prioridad" required>
+                                <option value="alta">🔴 Alta</option>
+                                <option value="media" selected>🟡 Media</option>
+                                <option value="baja">🟢 Baja</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <label for="fecha" class="form-label">Fecha Límite*</label>
+                            <input type="date" class="form-control" id="fecha" required>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="descripcion" rows="2" placeholder="Describe los detalles de la tarea..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-gradient flex-grow-1" id="submitBtn">
+                            <i class="bi bi-save"></i> Guardar Tarea
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="text-center mb-3">
+            <button class="btn btn-outline-light filter-btn active" onclick="filtrarTareas('todas')">
+                <i class="bi bi-list-task"></i> Todas
+            </button>
+            <button class="btn btn-outline-light filter-btn" onclick="filtrarTareas('pendientes')">
+                <i class="bi bi-hourglass"></i> Pendientes
+            </button>
+            <button class="btn btn-outline-light filter-btn" onclick="filtrarTareas('completadas')">
+                <i class="bi bi-check-circle"></i> Completadas
+            </button>
+        </div>
+
+        <!-- Lista de Tareas -->
+        <div class="card">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-list-check"></i> 
+                    Mis Tareas
+                </h5>
+                <button class="btn btn-sm btn-outline-light" onclick="cargarTareas()">
+                    <i class="bi bi-arrow-clockwise"></i> Actualizar
+                </button>
+            </div>
+            <div class="card-body">
+                <div id="tasksList">
+                    <!-- Las tareas se cargarán aquí dinámicamente -->
+                </div>
+                
+                <div id="emptyState" class="text-center py-5" style="display: none;">
+                    <i class="bi bi-inbox display-1 text-muted"></i>
+                    <p class="text-muted mt-3">No hay tareas. ¡Agrega tu primera tarea!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explicación -->
+        <div class="card mt-4 bg-info bg-opacity-10 border-info">
+            <div class="card-body">
+                <h5 class="card-title text-info">
+                    <i class="bi bi-lightbulb"></i> Funcionalidades de este CRUD:
+                </h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="mb-0">
+                            <li>✅ Crear, editar y eliminar tareas</li>
+                            <li>✅ Marcar como completada/pendiente</li>
+                            <li>✅ Niveles de prioridad (alta, media, baja)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="mb-0">
+                            <li>✅ Fechas límite para cada tarea</li>
+                            <li>✅ Filtros por estado</li>
+                            <li>✅ Estadísticas en tiempo real</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript del CRUD -->
+    <script src="todo-app.js"></script>
+</body>
+</html>
