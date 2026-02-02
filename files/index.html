@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Películas - JSON Server</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .card {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: none;
+            border-radius: 15px;
+        }
+        .movie-card {
+            transition: transform 0.2s;
+            border-left: 4px solid #667eea;
+        }
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+        }
+        .header-title {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <h1 class="header-title display-4 fw-bold">
+                🎬 CRUD de Películas
+            </h1>
+            <p class="header-title">con JSON Server + HTML + Bootstrap</p>
+        </div>
+
+        <!-- Formulario para Crear/Editar Película -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-plus-circle"></i> 
+                    <span id="formTitle">Agregar Nueva Película</span>
+                </h5>
+            </div>
+            <div class="card-body">
+                <form id="movieForm">
+                    <input type="hidden" id="movieId">
+                    
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="titulo" class="form-label">Título</label>
+                            <input type="text" class="form-control" id="titulo" required>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label for="año" class="form-label">Año</label>
+                            <input type="number" class="form-control" id="año" min="1900" max="2100" required>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label for="genero" class="form-label">Género</label>
+                            <input type="text" class="form-control" id="genero" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-gradient flex-grow-1" id="submitBtn">
+                            <i class="bi bi-save"></i> Guardar Película
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Lista de Películas -->
+        <div class="card">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-film"></i> 
+                    Lista de Películas (<span id="movieCount">0</span>)
+                </h5>
+                <button class="btn btn-sm btn-outline-light" onclick="cargarPeliculas()">
+                    <i class="bi bi-arrow-clockwise"></i> Actualizar
+                </button>
+            </div>
+            <div class="card-body">
+                <div id="moviesList" class="row g-3">
+                    <!-- Las películas se cargarán aquí dinámicamente -->
+                </div>
+                
+                <div id="emptyState" class="text-center py-5" style="display: none;">
+                    <i class="bi bi-inbox display-1 text-muted"></i>
+                    <p class="text-muted mt-3">No hay películas. ¡Agrega tu primera película!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explicación -->
+        <div class="card mt-4 bg-info bg-opacity-10 border-info">
+            <div class="card-body">
+                <h5 class="card-title text-info">
+                    <i class="bi bi-lightbulb"></i> Conceptos que estás aprendiendo:
+                </h5>
+                <ul class="mb-0">
+                    <li><strong>JSON Server:</strong> API REST falsa para desarrollo</li>
+                    <li><strong>Fetch API:</strong> GET, POST, PUT, DELETE</li>
+                    <li><strong>Bootstrap:</strong> Framework CSS para diseño responsivo</li>
+                    <li><strong>Async/Await:</strong> Manejo de promesas en JavaScript</li>
+                    <li><strong>DOM Manipulation:</strong> Crear y modificar elementos HTML</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript del CRUD -->
+    <script src="app.js"></script>
+</body>
+</html>

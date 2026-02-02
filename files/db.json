@@ -1,0 +1,22 @@
+{
+  "peliculas": [
+    {
+      "id": 1,
+      "titulo": "El Padrino",
+      "año": 1972,
+      "genero": "Drama"
+    },
+    {
+      "id": 2,
+      "titulo": "Inception",
+      "año": 2010,
+      "genero": "Ciencia Ficción"
+    },
+    {
+      "id": 3,
+      "titulo": "Pulp Fiction",
+      "año": 1994,
+      "genero": "Crimen"
+    }
+  ]
+}
